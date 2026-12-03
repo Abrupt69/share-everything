@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ShareEverything</RootNamespace>
+    <AssemblyName>ShareEverything</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>Share Everything</Product>
+    <AssemblyTitle>Share Everything</AssemblyTitle>
+    <Description>Envoie des fichiers du PC au téléphone (et retour) par un QR code, en Wi-Fi, sans rien installer</Description>
+    <Authors>Dorian BOYER</Authors>
+    <Copyright>© Dorian BOYER</Copyright>
+    <ApplicationIcon>icone.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- Un seul fichier .exe autonome, comme les autres outils de la famille : .NET et son serveur web voyagent dedans. -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Kestrel, le serveur web de .NET : la page du téléphone, les téléchargements et les envois. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- QRCoder : le QR code de l'adresse. -->
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="icone.ico" />
+    <Compile Remove="tests\**;publication\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <None Remove="tests\**;publication\**" />
+    <Page Remove="tests\**" />
+  </ItemGroup>
+
+</Project>
